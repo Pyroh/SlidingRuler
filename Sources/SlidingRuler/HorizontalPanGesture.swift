@@ -30,6 +30,7 @@
 import SwiftUI
 import CoreGeometry
 
+#if canImport(UIKit)
 struct HorizontalDragGestureValue {
     let state: UIGestureRecognizer.State
     let translation: CGSize
@@ -38,7 +39,7 @@ struct HorizontalDragGestureValue {
     let location: CGPoint
 }
 
-protocol HorizontalPanGestureReceiverViewDelegate: class {
+protocol HorizontalPanGestureReceiverViewDelegate: AnyObject {
     func viewTouchedWithoutPan(_ view: UIView)
 }
 
@@ -140,3 +141,5 @@ extension HorizontalPanGesture.Coordinator: UIPointerInteractionDelegate {
         .init(shape: .path(Pointers.standard), constrainedAxes: .vertical)
     }
 }
+
+#endif
